@@ -28,6 +28,8 @@ Rodar a partir da raiz do repositório:
 - Compilar tudo: `dotnet build`
 - Rodar a API: `dotnet run --project backend/LifeDashboard.Api` (abre em http://localhost:5265; teste em `/health`)
 - Rodar os testes: `dotnet test`
+- Front (dentro de `frontend/`): `npm install` na primeira vez, `npm run dev` para rodar (http://127.0.0.1:5173, com a API rodando junto) e `npm run build` para gerar e checar os tipos.
+- Em desenvolvimento, o Vite repassa `/api/*` para a API removendo o prefixo (`/api/health` → `/health`).
 - Criar migration: preencher quando o EF Core for adicionado.
 
 ## Git

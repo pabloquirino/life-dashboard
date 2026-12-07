@@ -1,0 +1,12 @@
+/*
+  Ordem das camadas: o que vem depois vence em caso de conflito.
+  Assim, uma classe tw: aplicada de propósito ajusta o estilo do Quasar.
+*/
+@layer theme, base, quasar, components, utilities;
+
+/* Estilos do Quasar */
+@import "quasar/dist/quasar.css" layer(quasar);
+
+/* Tailwind sem o preflight (reset), que conflitaria com o Quasar; classes com prefixo tw: */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities);
