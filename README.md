@@ -2,7 +2,7 @@
 
 Aplicação pessoal para definir metas de 3 a 6 meses em diferentes áreas da vida, dividi-las em tarefas pequenas, marcar o que foi feito e receber insights com IA.
 
-> **Status:** em planejamento. Veja o [roteiro](#roteiro).
+> **Status:** em desenvolvimento. Veja o [roteiro](#roteiro).
 
 ## Conceito
 
@@ -49,7 +49,7 @@ Menu lateral com as seis áreas. Todas usam **o mesmo componente de tela**, com:
 
 ## Regras de negócio
 - Cada meta pertence a uma área e dura de 3 a 6 meses.
-- No início, há no máximo uma meta ativa por área.
+- No início, há no máximo uma meta ativa por área. Uma meta é ativa até a data final (inclusive).
 - A sexta área só pode ser renomeada quando não houver meta ativa nela.
 - Metas antigas mantêm no histórico o nome que a área tinha quando foram criadas.
 - Frequência da tarefa: diária, dias específicos ou X vezes por semana.
@@ -152,14 +152,16 @@ ANTHROPIC_MODEL=claude-sonnet-5-5
 
 ## Como rodar
 
-> Disponível após a Etapa 1.
+Requisito: Docker com Docker Compose.
 
 ```bash
 git clone https://github.com/pabloquirino/life-dashboard.git
 cd life-dashboard
-cp .env.example .env
+cp .env.example .env   # depois, troque a POSTGRES_PASSWORD no .env
 docker compose up --build
 ```
+
+Abra http://127.0.0.1:8080. Para parar: `docker compose down` (os dados do banco são mantidos).
 
 ## Fluxo de trabalho (Git)
 
@@ -172,12 +174,16 @@ Repositório: https://github.com/pabloquirino/life-dashboard
 
 ## Roteiro
 
-- [ ] **1. Base:** estrutura, Docker Compose, `.gitignore`, API e front conversando
+- [x] **1. Base:** estrutura, Docker Compose, `.gitignore`, API e front conversando
   - [x] 1a. Estrutura: repositório, `.gitignore`, `.env.example` e pastas
-  - [ ] 1b. Back-end: solution, API com `/health` e projeto de testes xUnit
-  - [ ] 1c. Front-end: Vue + Quasar + Tailwind chamando o `/health`
-  - [ ] 1d. Docker: Compose com Postgres, API e front (portas em `127.0.0.1`)
+  - [x] 1b. Back-end: solution, API com `/health` e projeto de testes xUnit
+  - [x] 1c. Front-end: Vue + Quasar + Tailwind chamando o `/health`
+  - [x] 1d. Docker: Compose com Postgres, API e front (portas em `127.0.0.1`)
 - [ ] **2. Metas e tarefas:** cadastro completo em uma área
+  - [x] 2a. Banco: EF Core com Postgres, `Goal` e `TaskItem`, primeira migration
+  - [ ] 2b. API de metas: cadastro com as regras de duração e de meta ativa
+  - [ ] 2c. API de tarefas: cadastro com tipo e frequência
+  - [ ] 2d. Tela da área: rotas e formulários de meta e tarefas
 - [ ] **3. Check diário:** registro e visão geral
 - [ ] **4. Demais áreas:** marcos, medições e gráficos
 - [ ] **5. Personalização:** trocar nome e ícone da sexta área
