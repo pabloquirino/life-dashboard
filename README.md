@@ -2,7 +2,7 @@
 
 Aplicação pessoal para definir metas de 3 a 6 meses em diferentes áreas da vida, dividi-las em tarefas pequenas, marcar o que foi feito e receber insights com IA.
 
-> **Status:** em planejamento. Veja o [roteiro](#roteiro).
+> **Status:** em desenvolvimento. Veja o [roteiro](#roteiro).
 
 ## Conceito
 
@@ -152,14 +152,16 @@ ANTHROPIC_MODEL=claude-sonnet-5-5
 
 ## Como rodar
 
-> Disponível após a Etapa 1.
+Requisito: Docker com Docker Compose.
 
 ```bash
 git clone https://github.com/pabloquirino/life-dashboard.git
 cd life-dashboard
-cp .env.example .env
+cp .env.example .env   # depois, troque a POSTGRES_PASSWORD no .env
 docker compose up --build
 ```
+
+Abra http://127.0.0.1:8080. Para parar: `docker compose down` (os dados do banco são mantidos).
 
 ## Fluxo de trabalho (Git)
 
@@ -172,11 +174,11 @@ Repositório: https://github.com/pabloquirino/life-dashboard
 
 ## Roteiro
 
-- [ ] **1. Base:** estrutura, Docker Compose, `.gitignore`, API e front conversando
+- [x] **1. Base:** estrutura, Docker Compose, `.gitignore`, API e front conversando
   - [x] 1a. Estrutura: repositório, `.gitignore`, `.env.example` e pastas
   - [x] 1b. Back-end: solution, API com `/health` e projeto de testes xUnit
   - [x] 1c. Front-end: Vue + Quasar + Tailwind chamando o `/health`
-  - [ ] 1d. Docker: Compose com Postgres, API e front (portas em `127.0.0.1`)
+  - [x] 1d. Docker: Compose com Postgres, API e front (portas em `127.0.0.1`)
 - [ ] **2. Metas e tarefas:** cadastro completo em uma área
 - [ ] **3. Check diário:** registro e visão geral
 - [ ] **4. Demais áreas:** marcos, medições e gráficos
