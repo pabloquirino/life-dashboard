@@ -32,7 +32,10 @@ Rodar a partir da raiz do repositório:
 - Em desenvolvimento, o Vite repassa `/api/*` para a API removendo o prefixo (`/api/health` → `/health`).
 - Tudo no Docker: `docker compose up --build` → http://127.0.0.1:8080 (o nginx repassa `/api/*` da mesma forma). Parar: `docker compose down` (os dados ficam no volume `db-data`; `down -v` apaga o banco).
 - Só o banco no Docker (para rodar a API com `dotnet run`): `docker compose up -d db` → Postgres em `127.0.0.1:5432`.
-- Criar migration: preencher quando o EF Core for adicionado.
+- Primeira vez com `dotnet run`: `dotnet tool restore` e configurar a conexão no user-secrets (fora do repositório), com a senha do `.env`:
+  `dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=lifedashboard;Username=lifedashboard;Password=<senha>" --project backend/LifeDashboard.Api`
+- Criar migration: `dotnet ef migrations add <Nome> --project backend/LifeDashboard.Api --output-dir Data/Migrations`
+- As migrations são aplicadas automaticamente quando a API sobe (exceto no ambiente `Testing`, usado pelos testes).
 
 ## Git
 - Toda implementação em uma branch nova a partir de `develop` (ex.: `feature/backend-base`), com PR para `develop`.
