@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace LifeDashboard.Tests;
@@ -11,7 +12,10 @@ public class HealthEndpointTests(WebApplicationFactory<Program> factory)
     [Fact]
     public async Task Health_ReturnsOk()
     {
-        var client = factory.CreateClient();
+        // Ambiente "Testing": a API sobe sem aplicar migrations (não há banco nos testes).
+        var client = factory
+            .WithWebHostBuilder(builder => builder.UseEnvironment("Testing"))
+            .CreateClient();
 
         var response = await client.GetAsync("/health");
 
