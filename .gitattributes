@@ -1,0 +1,8 @@
+# Normaliza quebras de linha para LF no repositório
+* text=auto eol=lf
+
+# Arquivos binários
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

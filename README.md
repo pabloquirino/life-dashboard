@@ -174,7 +174,7 @@ Repositório: https://github.com/pabloquirino/life-dashboard
 
 - [ ] **1. Base:** estrutura, Docker Compose, `.gitignore`, API e front conversando
   - [x] 1a. Estrutura: repositório, `.gitignore`, `.env.example` e pastas
-  - [ ] 1b. Back-end: solution, API com `/health` e projeto de testes xUnit
+  - [x] 1b. Back-end: solution, API com `/health` e projeto de testes xUnit
   - [ ] 1c. Front-end: Vue + Quasar + Tailwind chamando o `/health`
   - [ ] 1d. Docker: Compose com Postgres, API e front (portas em `127.0.0.1`)
 - [ ] **2. Metas e tarefas:** cadastro completo em uma área
