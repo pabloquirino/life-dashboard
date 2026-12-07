@@ -1,0 +1,43 @@
+name: life-dashboard
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lifedashboard}
+      POSTGRES_USER: ${POSTGRES_USER:-lifedashboard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+    volumes:
+      # No Postgres 18 o volume vai em /var/lib/postgresql (não mais em .../data).
+      - db-data:/var/lib/postgresql
+    ports:
+      # Só no próprio computador, para rodar a API com "dotnet run" durante o desenvolvimento.
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: ./backend/LifeDashboard.Api
+    environment:
+      # Será usada pelo EF Core a partir da Etapa 2.
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=${POSTGRES_DB:-lifedashboard};Username=${POSTGRES_USER:-lifedashboard};Password=${POSTGRES_PASSWORD}"
+    depends_on:
+      db:
+        condition: service_healthy
+    # Sem "ports": a API só é acessada pelo web, na rede interna do Docker.
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db-data:

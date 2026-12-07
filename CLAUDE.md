@@ -30,6 +30,8 @@ Rodar a partir da raiz do repositório:
 - Rodar os testes: `dotnet test`
 - Front (dentro de `frontend/`): `npm install` na primeira vez, `npm run dev` para rodar (http://127.0.0.1:5173, com a API rodando junto) e `npm run build` para gerar e checar os tipos.
 - Em desenvolvimento, o Vite repassa `/api/*` para a API removendo o prefixo (`/api/health` → `/health`).
+- Tudo no Docker: `docker compose up --build` → http://127.0.0.1:8080 (o nginx repassa `/api/*` da mesma forma). Parar: `docker compose down` (os dados ficam no volume `db-data`; `down -v` apaga o banco).
+- Só o banco no Docker (para rodar a API com `dotnet run`): `docker compose up -d db` → Postgres em `127.0.0.1:5432`.
 - Criar migration: preencher quando o EF Core for adicionado.
 
 ## Git
