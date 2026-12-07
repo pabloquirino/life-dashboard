@@ -23,4 +23,14 @@ Visão do produto, arquitetura, modelo de dados e roteiro: @README.md
 - Portas do Docker publicadas apenas em `127.0.0.1`.
 
 ## Comandos
-Preencher na Etapa 1 (rodar, testar, criar migration).
+Rodar a partir da raiz do repositório:
+
+- Compilar tudo: `dotnet build`
+- Rodar a API: `dotnet run --project backend/LifeDashboard.Api` (abre em http://localhost:5265; teste em `/health`)
+- Rodar os testes: `dotnet test`
+- Criar migration: preencher quando o EF Core for adicionado.
+
+## Git
+- Toda implementação em uma branch nova a partir de `develop` (ex.: `feature/backend-base`), com PR para `develop`.
+- Nunca commitar direto em `main` ou `develop`. O dono decide quando mesclar na `main`.
+- Mensagens de commit e PR descrevem a mudança, sem citar o número da etapa.
